@@ -3,7 +3,7 @@ defaults:
   - _self_
 
 tile_threshold: null # not chosen yet -> fill with postprocessing.threshold_metrics
-slide_threshold: 0.9513806105
+slide_threshold: 0.9917535781860352
 
 checkpoint: "mlflow-artifacts:/74/608d14b5626a43788624c792f58f6c7a/artifacts/checkpoints/epoch=18-step=2865/checkpoint.ckpt"
 public_checkpoint: "mlflow-artifacts:/172/918c3f00e39843b4bc58ed914160a9ea/artifacts/pgp_hybrid_mil.ckpt"
