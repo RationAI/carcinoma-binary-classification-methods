@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - /experiment/predict/images/vgg16/multi_aggregator_eval/stain_base_224_colorectum
+  - /data/colorectum/imp_crs_24/full_rescaled_filtered_binary@predict_data
+  - _self_
+
+checkpoint: ${model_data.public_checkpoint}

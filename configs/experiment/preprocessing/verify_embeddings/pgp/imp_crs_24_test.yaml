@@ -1,0 +1,6 @@
+# @package _global_
+
+defaults:
+  - /experiment/preprocessing/verify_embeddings/pgp/base
+  - /data/colorectum/imp_crs_24/full_rescaled_filtered_binary@data
+  - _self_
