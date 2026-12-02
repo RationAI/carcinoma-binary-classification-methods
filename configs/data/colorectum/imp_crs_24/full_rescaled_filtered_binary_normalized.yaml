@@ -1,0 +1,19 @@
+defaults:
+  - full_rescaled_filtered_binary
+  - _self_
+
+# stain-normalized (heuristic 4.2) version of full_rescaled_filtered_binary (preprocessing/repath_normalization/imp_crs_24_test)
+tiles_filtered_uri_224: "..."
+
+virchow2_embeddings_filtered_path: "/mnt/projects/colorectal_cancer/tile_embeddings/virchow2/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
+tiles_filtered_w_virchow2_uri_224: "..."
+tiles_filtered_w_virchow2_path_224: "/mnt/projects/colorectal_cancer/stored_artifacts/tiles_with_embeddings/virchow2/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized_sharded"
+
+pgp_embeddings_filtered_path: "/mnt/projects/colorectal_cancer/tile_embeddings/pgp/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
+tiles_filtered_w_pgp_uri_224: "..."
+tiles_filtered_w_pgp_path_224: "/mnt/projects/colorectal_cancer/stored_artifacts/tiles_with_embeddings/pgp/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized_sharded"
+
+# repathed metadata (logged by the repath run as imp_crs_24_test_rescaled_filtered_binary_normalized.csv)
+metadata_table: "..."
+
+data_name: "IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
