@@ -1,0 +1,6 @@
+# @package _global_
+
+defaults:
+  - /experiment/preprocessing/tile_embeddings/pgp/base
+  - /data/colorectum/imp_crs_24/full_rescaled_filtered_binary_normalized@data
+  - _self_
