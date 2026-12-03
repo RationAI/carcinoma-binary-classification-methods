@@ -1,0 +1,10 @@
+# @package _global_
+
+data: ???
+encoder: ???
+# local merged embeddings (slides/ + tiles/) written by merge_embeddings
+embeddings_path: ???
+# MLflow artifact name -> mlflow-artifacts:/<exp>/<run>/artifacts/<artifact_path> (tiles_filtered_w_<encoder>_uri_224)
+artifact_path: ${data.data_name}_sharded
+
+use_case: Upload Embeddings ${encoder} ${data.data_name}

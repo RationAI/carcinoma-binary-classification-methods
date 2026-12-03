@@ -1,0 +1,5 @@
+# @package _global_
+
+encoder: "PGP"
+# same location merge_embeddings writes to
+embeddings_path: ${oc.select:data.tiles_filtered_w_pgp_path_224,${carcinoma_artifacts}/stored_artifacts/tiles_with_embeddings/pgp/${data.data_name}/${data.data_name}_sharded}

@@ -1,4 +1,10 @@
-"""Script to convert old way of handling embeddings (separate embeddings file per slide) to the new one where they are included in parquet files."""
+"""Script to convert old way of handling embeddings (separate embeddings file per slide) to the new one where they are included in parquet files.
+
+The sharded parquets (`slides/` + `tiles/`) are only written locally to `output_dir`
+(by default the data config's `tiles_filtered_w_<encoder>_path_224`, i.e. the
+stored-artifacts copy the training / test / verify scripts read). Uploading them to
+MLflow is a separate, long step: `upload_embeddings.py`.
+"""
 
 from pathlib import Path
 
@@ -141,8 +147,7 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
             block_memory_bytes=int(config.block_memory_gb * 1024**3),
             concurrency=config.concurrency,
         )
-
-    mlflow.log_artifacts(str(output_dir), config.data.data_name + "_sharded")
+    print(f"Merged embeddings written to {output_dir}")
 
 
 if __name__ == "__main__":
