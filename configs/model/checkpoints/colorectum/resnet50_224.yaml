@@ -2,7 +2,7 @@ defaults:
   - base
   - _self_
 
-tile_threshold: null # not chosen yet -> fill with postprocessing.threshold_metrics
+tile_threshold: 0.996
 slide_max_threshold: 0.9999982119
 slide_mpm_threshold: 0.9999449253
 slide_top_k_threshold: 0.9999419451

@@ -2,7 +2,7 @@ defaults:
   - base_foundation
   - _self_
 
-tile_threshold: null # not chosen yet -> fill with postprocessing.threshold_metrics
+tile_threshold: 0.850
 slide_threshold: 0.9917535781860352
 
 checkpoint: "mlflow-artifacts:/74/608d14b5626a43788624c792f58f6c7a/artifacts/checkpoints/epoch=18-step=2865/checkpoint.ckpt"
