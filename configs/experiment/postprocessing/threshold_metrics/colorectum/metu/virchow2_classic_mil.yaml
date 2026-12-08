@@ -1,0 +1,10 @@
+# @package _global_
+
+# METU test runs of this model (public MLflow, experiment 172): without / with heuristic 4.2 stain normalization
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/virchow2_classic_mil
+  - _self_
+
+run_ids:
+  - 05c34a3ade764b56a37a6947c9a0e4ff
+  - 750b6d69b53d4376a7c8daf571fa6cba

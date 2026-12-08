@@ -1,0 +1,10 @@
+# @package _global_
+
+# METU test runs of this model (public MLflow, experiment 172): without / with heuristic 4.2 stain normalization
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/google_vit
+  - _self_
+
+run_ids:
+  - 7f96c0f8a9ba479ab2c7a95554b087bb
+  - c0fe9a70823a4aaea814e5a3d57e0f16

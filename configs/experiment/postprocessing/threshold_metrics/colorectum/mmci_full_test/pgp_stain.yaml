@@ -1,0 +1,9 @@
+# @package _global_
+
+# MMCI colorectum full (in-house) test run of this model (internal MLflow, experiment 74)
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/pgp_stain
+  - _self_
+
+run_ids:
+  - 1f9b87d759474b21bbf696956a880f4b

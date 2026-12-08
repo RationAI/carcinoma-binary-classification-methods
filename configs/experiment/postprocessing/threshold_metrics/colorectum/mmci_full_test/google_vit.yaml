@@ -1,0 +1,9 @@
+# @package _global_
+
+# MMCI colorectum full (in-house) test run of this model (internal MLflow, experiment 74)
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/google_vit
+  - _self_
+
+run_ids:
+  - 2233abb9d9e444fa90761e405403663c

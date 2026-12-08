@@ -1,0 +1,10 @@
+# @package _global_
+
+# METU test runs of this model (public MLflow, experiment 172): without / with heuristic 4.2 stain normalization
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/pgp
+  - _self_
+
+run_ids:
+  - 198c92758daa4b03ac3897f25bb977ad
+  - 81e403c631224138bd4a048323a6e4a7

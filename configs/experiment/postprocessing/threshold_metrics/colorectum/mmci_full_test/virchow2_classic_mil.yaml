@@ -1,0 +1,9 @@
+# @package _global_
+
+# MMCI colorectum full (in-house) test run of this model (internal MLflow, experiment 74)
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/virchow2_classic_mil
+  - _self_
+
+run_ids:
+  - b6d1e99c89c24177b3d313f86e8dc02b

@@ -1,0 +1,9 @@
+# @package _global_
+
+# MMCI colorectum full (in-house) test run of this model (internal MLflow, experiment 74)
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/resnet50_stain_224
+  - _self_
+
+run_ids:
+  - 898b9ae8521c4e6a8c36751af041fa13
