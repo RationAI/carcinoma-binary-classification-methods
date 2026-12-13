@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/graz/graz_sample@data
-  - _self_
-
-downsample_factor: 2

@@ -1,5 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/postprocessing/slide_level_curves/max_aggregations/base
-  - /model/checkpoints/prostate/resnet50_stain_224@model_data

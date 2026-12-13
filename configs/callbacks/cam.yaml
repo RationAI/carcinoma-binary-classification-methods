@@ -1,3 +1,0 @@
-cam_callback:
-  _target_: ml.callbacks.CAMExplainer
-  resize_shape: [512, 512]

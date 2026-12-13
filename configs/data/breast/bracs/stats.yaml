@@ -1,3 +1,5 @@
-# TBD
+# Placeholder, not used: this dataset is only evaluated, never trained on. Test and predict runs
+# normalize with the statistics of the training data, taken from the model checkpoint config
+# (model_data.stats).
 mean: [0, 0, 0]
 std: [0, 0, 0]

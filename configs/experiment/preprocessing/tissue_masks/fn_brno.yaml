@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/fn_brno/full@data
-  - _self_
-
-level: 3

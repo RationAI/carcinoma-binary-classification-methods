@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/train/images/resnet50/base_stain_224
-  - /data/prostate/mmci/tl_train@train_data
-  - /data/prostate/mmci/tl_val@val_data
-  - _self_

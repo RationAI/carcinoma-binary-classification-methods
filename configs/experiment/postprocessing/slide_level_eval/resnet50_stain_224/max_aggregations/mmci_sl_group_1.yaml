@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/postprocessing/slide_level_eval/resnet50_stain_224/max_aggregations/base
-  - /data/prostate/mmci/sl_group_1@data
-
-preds_uri: ${model_data.slide_level_prediction_uris.max.mmci_sl_group_1}

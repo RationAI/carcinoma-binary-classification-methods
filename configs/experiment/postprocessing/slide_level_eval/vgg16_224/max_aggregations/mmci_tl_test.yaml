@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/postprocessing/slide_level_eval/vgg16_224/max_aggregations/base
-  - /data/prostate/mmci/tl_test@data
-
-preds_uri: null

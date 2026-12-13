@@ -3,7 +3,8 @@ defaults:
   - /data/colorectum/base@_global_
   - _self_
 
-# TBD
+# Placeholder, not used: this dataset is only evaluated, never trained on. The stain vectors are
+# read only by the stain augmentations of the training transforms.
 stains:
   hematoxylin: [0, 0, 0]
   eosin: [0, 0, 0]

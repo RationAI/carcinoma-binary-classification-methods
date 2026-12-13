@@ -1,2 +1,5 @@
-mean: [218.9027, 176.6969, 194.9179]
-std: [36.5303, 54.2809, 42.354]
+# Placeholder, not used: this dataset is only evaluated, never trained on. Test and predict runs
+# normalize with the statistics of the training data, taken from the model checkpoint config
+# (model_data.stats).
+mean: [0, 0, 0]
+std: [0, 0, 0]

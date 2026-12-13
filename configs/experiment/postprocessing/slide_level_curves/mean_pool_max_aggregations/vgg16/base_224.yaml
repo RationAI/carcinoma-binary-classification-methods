@@ -1,4 +1,0 @@
-# @package _global_
-
-defaults:
-  - /model/checkpoints/prostate/vgg16_224@model_data

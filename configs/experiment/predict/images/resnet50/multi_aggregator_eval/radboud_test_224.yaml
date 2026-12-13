@@ -1,8 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/predict/images/resnet50/multi_aggregator_eval/base_224_prostate
-  - /data/prostate/radboud/test@predict_data
-  - _self_
-
-checkpoint: ${model_data.public_checkpoint}

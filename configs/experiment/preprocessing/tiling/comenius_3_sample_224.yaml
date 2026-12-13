@@ -1,8 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/comenius/comenius_3_sample@data
-  - _self_
-
-tile_extent: 224
-stride: 112

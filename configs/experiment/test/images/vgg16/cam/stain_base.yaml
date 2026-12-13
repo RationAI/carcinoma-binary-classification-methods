@@ -1,9 +1,0 @@
-# @package _global_
-
-defaults:
-  - /callbacks/cam@callbacks
-  - _self_
-
-tile_threshold: 0 # not used
-
-use_case: "CAM"

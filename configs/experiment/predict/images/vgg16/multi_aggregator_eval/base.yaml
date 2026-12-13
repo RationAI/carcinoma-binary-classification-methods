@@ -8,10 +8,10 @@ defaults:
   - _self_
 
 mean_pool_max_aggregator:
-  extent_tile: 512
-  stride_tile: 256
+  extent_tile: 224
+  stride_tile: 112
 top_k_aggregator:
-  extent_tile: 512
-  stride_tile: 256
+  extent_tile: 224
+  stride_tile: 112
 
 use_case: "Multi-Aggregator SL Evaluation"

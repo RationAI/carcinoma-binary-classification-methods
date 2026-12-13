@@ -4,9 +4,9 @@
 
 Research repo (RationAI, MUNI) for **binary carcinoma classification of WSIs** (whole slide images) across organs: **prostate, breast, colorectum**. Several setups are trained under the same protocol and compared:
 
-- **Tile-level (TL) classifiers + heuristic slide aggregation**: CNN/ViT on image tiles, or a linear head on frozen foundation-model embeddings. Slide scores come from aggregating tile predictions (max, mean-pool-max, top-k, span).
+- **Tile-level (TL) classifiers + heuristic slide aggregation**: CNN/ViT on image tiles, or a linear head on frozen foundation-model embeddings. Slide scores come from aggregating tile predictions (max, mean-pool-max, top-k).
 - **MIL on bags of embeddings**: attention MIL over all tile embeddings of a slide. *Classic* = slide-level (SL) labels only; *hybrid* = SL + TL labels.
-- **Stain augmentations** (`*_stain` variants) vs plain augmentations, plus 512 px vs 224 px tiles for CNNs.
+- **Stain augmentations** (`*_stain` variants) vs plain augmentations. All models use 224 px tiles. The 512 px tiles remain only as the source of the prostate normalization statistics.
 
 Long-term goal: find what works best and extract a **reusable template of good runs**. Keep setups comparable across organs: same structure, naming and metrics. Don't add one-off divergences.
 
@@ -16,9 +16,9 @@ Long-term goal: find what works best and extract a **reusable template of good r
 
 | Dir | What |
 |---|---|
-| `ml/` | Lightning training/test/predict. Entry point `python -m ml`. Models: `base_model.py` (TL base), `cnn_model.py`, `vit_model.py`, `embedding_model.py`, `foundation_model.py`, `mil_model_base.py` + `classic_mil_model.py` / `hybrid_mil_model.py`. Plus `datamodule/`, `modeling/backbone` (resnet50, vgg16, google_vit, pgp, virchow2), `modeling/decode_head`, `aggregators/`, and `callbacks/` (test-time metrics, curves, histograms, heatmaps, prediction tables) |
+| `ml/` | Lightning training/test/predict. Entry point `python -m ml`. Models: `base_model.py` (TL base), `cnn_model.py`, `vit_model.py`, `embedding_model.py`, `foundation_model.py`, `mil_model_base.py` + `classic_mil_model.py` / `hybrid_mil_model.py`. Plus `datamodule/`, `modeling/backbone` (resnet50, vgg16, google_vit, pgp, virchow2), `modeling/decode_head`, and `callbacks/` (test-time metrics, curves, histograms, heatmaps, prediction tables) |
 | `preprocessing/` | Hydra scripts: masks (tissue, QC, annotation), tiling (`tiling_v2/` is current, `tiling/` is legacy), tile filtering, stats, splits (`splits/`), embeddings (two parallel paths, `tile_embeddings` and `tile_embeddings_v2`; see Data pipeline) |
-| `postprocessing/` | Slide-level evaluation from prediction tables (`slide_level_eval`, `slide_level_curves`, `slide_prediction_table[_merge]`, `add_auprc`, `eval_estimation`) |
+| `postprocessing/` | Slide-level evaluation from prediction tables (`slide_level_eval`, `slide_level_curves`, `slide_prediction_table`, `add_auprc`, `eval_estimation`) |
 | `exploration/` | Per-dataset scripts that build the metadata CSV |
 | `correction/` | One-off fix-up scripts for broken metadata/tiles |
 | `notebooks/` | One-off analyses |
@@ -50,9 +50,9 @@ There are no unit tests. Commits use Conventional Commits (`feat: ...`, `fix: ..
 ## Config conventions
 
 - **Data** (`configs/data/<organ>/<source>/<dataset>.yaml`): MLflow artifact URIs (`mlflow-artifacts:/<exp>/<run>/artifacts/...`) and optional local copies (`*_path`) for every stage. Examples: `tiles_filtered_uri_512/224`, `tiles_filtered_w_{virchow2,pgp}_uri_224` (sharded embeddings) with `..._path_224`, masks, `metadata_table`, `thresholds`, `data_name`. `"..."` marks a value not produced yet. `use_paths: true` (in `ml.yaml`) makes datasets read local paths instead of URIs when both are set. Organ `base.yaml` sets `carcinoma_artifacts` (`/mnt/projects/{prostate_cancer/cancer,breast_cancer/bc,colorectal_cancer}`) and `hf_cache`.
-- **Datasets**: prostate (MMCI `tl_*` = tile-annotated train/val/test, `sl*` = slide-level groups, Radboud/PANDA incl. stain-normalized test variants, Karolinska, MUG, FN Brno, Comenius); breast (MMCI `b20_24_*`, full test, mammaprint, BRACS); colorectum (MMCI `c20_24_*`, full test, ADOPT; METU, IMP-CRS-24).
-- **Train experiments** (`experiment/train/{images,embeddings,bag_of_embeddings}/<model>/<dataset>.yaml`): each chains `base[_stain][_224]` + an organ adapter + `@train_data` / `@val_data`. Breast and colorectum have no carcinoma masks, so their adapters (`train/{breast,colorectum}_adapter[_mil].yaml`) use the weak epithelium mask as the carcinoma ROI and sample `num_slides` per epoch.
-- **Model checkpoints** (`configs/model/checkpoints/<organ>/<model>.yaml`): trained checkpoint URI, `model_name`, the tile threshold and per-aggregator slide thresholds (`slide_{max,mpm,top_k,span}_threshold`), and the train stats used at test time. Test and postprocessing configs pull these in as `@model_data`.
+- **Datasets**: prostate (MMCI `tl_*` = tile-annotated train/val/test, `sl` = slide-level cohort split into `sl_group_1` (slide-level validation), Radboud/PANDA test incl. stain-normalized variants); breast (MMCI `b20_24_*`, full test = negative test + mammaprint, BRACS); colorectum (MMCI `c20_24_*`, full test = negative test + ADOPT; METU, IMP-CRS-24).
+- **Train experiments** (`experiment/train/{images,embeddings,bag_of_embeddings}/<model>/<dataset>.yaml`): each chains `base[_stain]` + an organ adapter + `@train_data` / `@val_data`. Breast and colorectum have no carcinoma masks, so their adapters (`train/{breast,colorectum}_adapter[_mil].yaml`) use the weak epithelium mask as the carcinoma ROI and sample `num_slides` per epoch.
+- **Model checkpoints** (`configs/model/checkpoints/<organ>/<model>.yaml`): trained checkpoint URI, `model_name`, the tile threshold and per-aggregator slide thresholds (`slide_{max,mpm,top_k}_threshold`), and the train stats used at test time. Test and postprocessing configs pull these in as `@model_data`.
 - **Test experiments** (`experiment/test/<setup>/<model>/test_suite/<dataset>.yaml`) = `base_<organ>` (checkpoint) + `@test_data`. `callbacks/combined_test_suite[_mil].yaml` attaches all evaluation callbacks.
   Thresholds not chosen yet → set them (any subset, e.g. only `tile_threshold`) to `null` in the checkpoint config: the suite logs predictions, targets and AUC/AUPRC for those. Once they are set, `postprocessing.threshold_metrics` (`+experiment=postprocessing/threshold_metrics/<organ>/<model> run_ids='[...]'`) fills the missing thresholded metrics and binary columns into those runs (steps already logged are skipped unless `overwrite=true`).
 - Encoder variants come in pairs. Mirror every new `pgp/` config in `virchow2/` (and vice versa) unless told otherwise.

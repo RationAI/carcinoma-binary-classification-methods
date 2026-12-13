@@ -6,7 +6,7 @@ defaults:
   - _self_
 
 mean_pool_max_aggregator:
-  kernel_size: 5
+  kernel_size: 6
 top_k_aggregator:
-  kernel_size: 4
+  kernel_size: 5
   k: 4

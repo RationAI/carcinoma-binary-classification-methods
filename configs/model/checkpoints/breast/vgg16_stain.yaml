@@ -1,0 +1,13 @@
+defaults:
+  - base
+  - _self_
+
+tile_threshold: 0.98
+slide_max_threshold: 0.999990701675415
+slide_mpm_threshold: 0.9967501163482666
+slide_top_k_threshold: 0.9979872107505798
+
+checkpoint: "mlflow-artifacts:/61/b3bf0b502b2a46e88716f95ae0933cd4/artifacts/checkpoints/epoch=0-step=78641/checkpoint.ckpt"
+public_checkpoint: "mlflow-artifacts:/170/031593ec62ac4ecea1f6cbb991ccdb36/artifacts/vgg16_stain_224.ckpt"
+
+model_name: "VGG-16 (Stain 224x224)"

@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/mug/mug_400@data
-  - _self_
-
-level: 2

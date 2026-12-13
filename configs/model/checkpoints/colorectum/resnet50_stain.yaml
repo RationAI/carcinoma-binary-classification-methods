@@ -1,0 +1,13 @@
+defaults:
+  - base
+  - _self_
+
+tile_threshold: 0.996
+slide_max_threshold: 1.0000000000
+slide_mpm_threshold: 0.9999803305
+slide_top_k_threshold: 0.9999803305
+
+checkpoint: "mlflow-artifacts:/74/ec2f0e50b245440a8805b26809663072/artifacts/checkpoints/epoch=1-step=157627/checkpoint.ckpt"
+public_checkpoint: "mlflow-artifacts:/172/918c3f00e39843b4bc58ed914160a9ea/artifacts/resnet50_stain_224.ckpt"
+
+model_name: "ResNet50 (Stain 224x224)"

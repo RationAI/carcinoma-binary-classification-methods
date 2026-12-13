@@ -29,16 +29,11 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
     )  # not needed for this task
 
     radboud_metadata = metadata[metadata["data_provider"] == "radboud"]
-    karolinska_metadata = metadata[metadata["data_provider"] == "karolinska"]
 
     with tempfile.TemporaryDirectory() as temp_dir:
         radboud_target = Path(temp_dir) / "radboud_metadata.csv"
         radboud_metadata.to_csv(radboud_target, index=False)
         logger.log_artifact(str(radboud_target))
-
-        karolinska_target = Path(temp_dir) / "karolinska_metadata.csv"
-        karolinska_metadata.to_csv(karolinska_target, index=False)
-        logger.log_artifact(str(karolinska_target))
 
 
 if __name__ == "__main__":

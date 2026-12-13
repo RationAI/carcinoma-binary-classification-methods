@@ -1,8 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/radboud/train_val@data
-  - _self_
-
-target_column: gleason_score
-test_size: 0.1

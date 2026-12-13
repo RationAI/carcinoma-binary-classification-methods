@@ -1,7 +1,0 @@
-# @package _global_
-
-defaults:
-  - /data/prostate/radboud/val@data
-  - _self_
-
-normalized_data_dir: /mnt/projects/prostate_cancer/cancer/Radboud_val_test

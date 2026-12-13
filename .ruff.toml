@@ -1,6 +1,8 @@
 fix = true
 line-length = 88
 target-version = "py311"
+# analysis notebooks and scripts behind the thesis figures (research code, not linted)
+extend-exclude = ["notebooks"]
 
 [format]
 # Enable reformatting of code snippets in docstrings.
