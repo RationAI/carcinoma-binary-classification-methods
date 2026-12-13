@@ -2,13 +2,13 @@ defaults:
   - base
   - _self_
 
-tile_threshold: 0.5
-slide_max_threshold: 0.5
-slide_mpm_threshold: 0.5
-slide_top_k_threshold: 0.5
+tile_threshold: 0.960
+slide_max_threshold: 1.0000000000
+slide_mpm_threshold: 0.9999996424
+slide_top_k_threshold: 0.9999996424
 slide_span_threshold: 0.5 # arbitrary - span predictions are binary
 
 checkpoint: "mlflow-artifacts:/74/561ede31e5e445a883a156f1043bcace/artifacts/checkpoints/epoch=1-step=180289/checkpoint.ckpt"
-public_checkpoint: "..."
+public_checkpoint: "mlflow-artifacts:/172/918c3f00e39843b4bc58ed914160a9ea/artifacts/vgg16_stain_224.ckpt"
 
-model_name: "VGG-16 Stain (224x224)"
+model_name: "VGG-16 (Stain 224x224)"

@@ -1,3 +1,6 @@
 # @package _global_
 
 encoder: "PGP"
+# merged embeddings are written straight to the stored-artifacts copy (falls back to the standard
+# location if the data config has no path); upload to MLflow with upload_embeddings
+output_dir: ${oc.select:data.tiles_filtered_w_pgp_path_224,${carcinoma_artifacts}/stored_artifacts/tiles_with_embeddings/pgp/${data.data_name}/${data.data_name}_sharded}

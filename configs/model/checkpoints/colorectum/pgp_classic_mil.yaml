@@ -2,10 +2,10 @@ defaults:
   - base_foundation
   - _self_
 
-tile_threshold: 0.5
-slide_threshold: 0.5
+tile_threshold: 0.960
+slide_threshold: 0.9867734909
 
 checkpoint: "mlflow-artifacts:/74/ace0ac90e754419eb4fc2d274b1f234b/artifacts/checkpoints/epoch=6-step=1098/checkpoint.ckpt"
-public_checkpoint: "..."
+public_checkpoint: "mlflow-artifacts:/172/918c3f00e39843b4bc58ed914160a9ea/artifacts/pgp_classic_mil.ckpt"
 
 model_name: "PGP (Classic-MIL)"

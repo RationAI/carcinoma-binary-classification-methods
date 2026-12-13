@@ -1,0 +1,9 @@
+# @package _global_
+
+# MMCI colorectum full (in-house) test run of this model (internal MLflow, experiment 74)
+defaults:
+  - /experiment/postprocessing/threshold_metrics/colorectum/pgp
+  - _self_
+
+run_ids:
+  - 00b57da07b3f41d4a5d2d77b7680dcf3

@@ -1,0 +1,8 @@
+# @package _global_
+
+# slides 0-445 (end inclusive) of 891; both halves write to the same output dir
+defaults:
+  - /experiment/preprocessing/tile_embeddings/pgp/imp_crs_24_test
+  - _self_
+
+end: 445

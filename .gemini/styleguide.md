@@ -34,7 +34,7 @@
 - **Repository Structure:**
   - `exploration/`: Create metadata CSV for given dataset.
   - `correction/`: Contains correction scripts in case of some errors.
-  - `preprocessing/`: Ensure data transformations (masks, QC, tiling, tile filtering, splits, embeddings) are logically sound. `tiling_v2/` is the current tiling; embeddings have two paths (`tile_embeddings` → `merge_embeddings`, and `tile_embeddings_v2` → `merge_embeddings_v2` → `split_embeddings`).
+  - `preprocessing/`: Ensure data transformations (masks, QC, tiling, tile filtering, splits, embeddings) are logically sound. `tiling_v2/` is the current tiling; embeddings have two paths (`tile_embeddings` → `merge_embeddings` (local only) → `upload_embeddings` (MLflow), and `tile_embeddings_v2` → `merge_embeddings_v2` → `split_embeddings`).
   - `ml/`: Focus on training loops, PyTorch Lightning modules, datamodules/samplers, model definitions, slide-level aggregators and evaluation callbacks.
   - `postprocessing/`: Focus on slide-level evaluation, aggregation and final prediction logic.
   - `notebooks/`: Focus on a one-time specific experiments.

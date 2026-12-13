@@ -1,0 +1,17 @@
+defaults:
+  - full_rescaled_filtered_binary
+  - _self_
+
+tiles_filtered_uri_224: "mlflow-artifacts:/172/9b54aa50860b446aaf2faa7851528404/artifacts/IMP CRS 24 Full Rescaled & Filtered & Binarized224_normalized"
+
+virchow2_embeddings_filtered_path: "/mnt/projects/colorectal_cancer/tile_embeddings/virchow2/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
+tiles_filtered_w_virchow2_uri_224: "..."
+tiles_filtered_w_virchow2_path_224: "/mnt/projects/colorectal_cancer/stored_artifacts/tiles_with_embeddings/virchow2/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized_sharded"
+
+pgp_embeddings_filtered_path: "/mnt/projects/colorectal_cancer/tile_embeddings/pgp/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
+tiles_filtered_w_pgp_uri_224: "..."
+tiles_filtered_w_pgp_path_224: "/mnt/projects/colorectal_cancer/stored_artifacts/tiles_with_embeddings/pgp/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized/IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized_sharded"
+
+metadata_table: "mlflow-artifacts:/172/9b54aa50860b446aaf2faa7851528404/artifacts/imp_crs_24_test_rescaled_filtered_binary_normalized.csv"
+
+data_name: "IMP CRS 24 Full Rescaled & Filtered & Binarized & Stain Normalized"
