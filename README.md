@@ -7,7 +7,7 @@ three organs, each with an in-house and an external test set.
 
 | Design choice | Variants | Where |
 |---|---|---|
-| Tile encoder | VGG16, ResNet50 (224 px), ViT-B/16, PGP, Virchow2 | `ml/modeling/backbone/` |
+| Tile encoder | VGG16, ResNet50, ViT-B/16, PGP, Virchow2 | `ml/modeling/backbone/` |
 | Aggregation | max, mean-pool-max, top-k, majority vote, attention MIL | `configs/aggregator/`, `ml/mil_model_base.py` |
 | Supervision level | tile-level, weak MIL (slide labels), mixed MIL (slide + tile labels) | `ml/classic_mil_model.py`, `ml/hybrid_mil_model.py` |
 | Stain handling | stain augmentation (training), stain normalization (test input) | `configs/datamodule/transforms/`, `*_normalized` test data |
