@@ -87,14 +87,14 @@ for a, lab in THREE:
     for n, (_, ev), rid in zip(names, EV, RUNS[f"{a}_stain"]):
         data[n] = load(key, ev, rid)
     rows.append((lab, data))
-figure(rows, names, "stain_normalization_score_shift")
+figure(rows, names, "stain_normalization_score_shift", row_h=0.8)
 
 # stain augmentation: two models, each with its own threshold
 names = ["trained without stain aug.", "trained with stain aug."]
 cache = {}
 for a, lab in ALL:
     cache[a] = (lab, {n: load(f"{a}_{s}", "external_none", RUNS[f"{a}_{s}"][0]) for n, s in zip(names, ("nostain", "stain"))})
-figure([cache[a] for a, _ in THREE], names, "stain_augmentation_score_shift")
+figure([cache[a] for a, _ in THREE], names, "stain_augmentation_score_shift", row_h=0.8)
 figure([cache[a] for a, _ in ALL], names, "stain_augmentation_score_shift_all")
 
 
