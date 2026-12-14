@@ -1,3 +1,7 @@
+# Not used in the thesis. Calibration part of the external dataset, held out from the test split
+# for future work (e.g., adapting the decision thresholds on a few labeled slides of the target
+# site); the thesis evaluates only the test split.
+# Calibration part of the calibration / test split (experiment/preprocessing/tile_split/metu_valid).
 defaults:
   - base_valid
   - _self_

@@ -1,8 +1,11 @@
+# Not used in the thesis. Calibration part of the external dataset, held out from the test split
+# for future work (e.g., adapting the decision thresholds on a few labeled slides of the target
+# site); the thesis evaluates only the test split.
+# Tuning part of the tuning / test split (exploration/bracs.ipynb).
 defaults:
   - full_rescaled_filtered_tl
   - _self_
 
-# tuning part of the tuning / test split (exploration/bracs.ipynb)
 tiles_filtered_uri_224: "mlflow-artifacts:/170/666e869415ea445da7cd4cd0e9f44361/artifacts/BRACS Full Rescaled & Filtered (TL Tuning)_224"
 
 virchow2_embeddings_filtered_path: "/mnt/projects/breast_cancer/bc/tile_embeddings/virchow2/BRACS Full Rescaled & Filtered (TL Test)"

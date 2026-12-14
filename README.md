@@ -16,7 +16,7 @@ three organs, each with an in-house and an external test set.
 
 | Organ | In-house (MMCI) | External |
 |---|---|---|
-| Prostate | `data/prostate/mmci/tl_{train,val,test}`, slide-level validation `sl_group_1` | RUMC / PANDA Radboud: `data/prostate/radboud/test*` |
+| Prostate | `data/prostate/mmci/tl_{train,val,test}`, slide-level validation `sl_group_1` | RUMC / PANDA Radboud: `data/prostate/radboud/test*` (the `train` / `val` splits are kept for future work and not used in the thesis) |
 | Breast | `data/breast/mmci/b20_24_{train,val}`, test `breast_mmci_full_test` | BRACS: `data/breast/bracs/` |
 | Colorectum | `data/colorectum/mmci/c20_24_{train,val}`, test `colorectum_mmci_full_test` | METU (tiles), IMP-CRS (slides): `data/colorectum/{metu,imp_crs_24}/` |
 
