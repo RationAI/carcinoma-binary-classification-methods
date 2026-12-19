@@ -53,6 +53,7 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
             input_names=["input"],
             output_names=["output"],
             dynamic_shapes={"x": {0: torch.export.Dim("batch_size")}},
+            external_data=False,  # weights inside the .onnx file, not in a .data file
         )
 
         # the graph computes the same as the PyTorch head
