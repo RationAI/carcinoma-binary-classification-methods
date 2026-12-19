@@ -1,0 +1,5 @@
+# @package _global_
+
+onnx_name: ???
+
+use_case: Export Virchow2 Head ONNX

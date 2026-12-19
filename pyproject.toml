@@ -42,6 +42,9 @@ dependencies = [
     "ray[data]==2.56.1",
     "ipykernel==7.3.0",
     "datasets==5.0.1",
+    "onnx==1.24.0",
+    "onnxruntime==1.32.0",
+    "onnxscript==0.7.2",
 ]
 
 [dependency-groups]
