@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - /default
+  - _self_
+
+model_data: ???
+use_case: ???
+
+metadata:
+  run_name: ${use_case} ${model_data.model_name}
+  description: ${use_case} ${model_data.model_name}
