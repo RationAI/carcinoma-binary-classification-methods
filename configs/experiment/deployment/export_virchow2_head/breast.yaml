@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - /data/breast/base # MLflow experiment of the organ
+  - /model/checkpoints/breast/virchow2_stain@model_data
+  - _self_
+
+onnx_name: breast_carcinoma_virchow2.onnx

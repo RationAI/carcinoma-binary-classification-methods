@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - /data/colorectum/base # MLflow experiment of the organ
+  - /model/checkpoints/colorectum/virchow2_stain@model_data
+  - _self_
+
+onnx_name: colorectum_carcinoma_virchow2.onnx

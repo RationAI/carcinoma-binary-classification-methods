@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - /data/prostate/base # MLflow experiment of the organ
+  - /model/checkpoints/prostate/virchow2_stain@model_data
+  - _self_
+
+onnx_name: prostate_carcinoma_virchow2.onnx
