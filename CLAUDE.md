@@ -16,7 +16,7 @@ Long-term goal: find what works best and extract a **reusable template of good r
 
 | Dir | What |
 |---|---|
-| `ml/` | Lightning training/test/predict. Entry point `python -m ml`. Models: `base_model.py` (TL base), `cnn_model.py`, `vit_model.py`, `embedding_model.py`, `foundation_model.py`, `mil_model_base.py` + `classic_mil_model.py` / `hybrid_mil_model.py`. Plus `datamodule/`, `modeling/backbone` (resnet50, vgg16, google_vit, pgp, virchow2), `modeling/decode_head`, `aggregators/`, and `callbacks/` (test-time metrics, curves, histograms, heatmaps, prediction tables) |
+| `ml/` | Lightning training/test/predict. Entry point `python -m ml`. Models: `base_model.py` (TL base), `cnn_model.py`, `vit_model.py`, `embedding_model.py`, `foundation_model.py`, `mil_model_base.py` + `classic_mil_model.py` / `hybrid_mil_model.py`. Plus `datamodule/`, `modeling/backbone` (resnet50, vgg16, google_vit (ViT-B/16), google_vit_large (ViT-L/16), pgp, virchow2), `modeling/decode_head`, `aggregators/`, and `callbacks/` (test-time metrics, curves, histograms, heatmaps, prediction tables) |
 | `preprocessing/` | Hydra scripts: masks (tissue, QC, annotation), tiling (`tiling_v2/` is current, `tiling/` is legacy), tile filtering, stats, splits (`splits/`), embeddings (two parallel paths, `tile_embeddings` and `tile_embeddings_v2`; see Data pipeline) |
 | `postprocessing/` | Slide-level evaluation from prediction tables (`slide_level_eval`, `slide_level_curves`, `slide_prediction_table[_merge]`, `add_auprc`, `eval_estimation`) |
 | `exploration/` | Per-dataset scripts that build the metadata CSV |
