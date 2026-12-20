@@ -1,0 +1,4 @@
+_target_: ml.aggregators.LargestRegionAggregator
+extent_tile: ???
+stride_tile: ???
+cell_threshold: ???

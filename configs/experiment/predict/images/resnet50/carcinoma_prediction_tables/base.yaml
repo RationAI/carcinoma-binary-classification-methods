@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - /callbacks/carcinoma_prediction_table@callbacks
+  - _self_
+
+callbacks:
+  carcinoma_table_callback:
+    threshold: ${model_data.tile_threshold}
+
+use_case: "Carcinoma Prediction Table"
