@@ -1,0 +1,5 @@
+# @package _global_
+
+defaults:
+  - /data/prostate/mmci/mpp_1/tl_train@data
+  - _self_

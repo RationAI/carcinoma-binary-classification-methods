@@ -1,0 +1,22 @@
+# @package _global_
+
+defaults:
+  - /data/prostate/mmci/mpp_1/tl_train@data
+  - /overlappers/classic_overlappers@overlappers
+  - /experiment/preprocessing/tiling_v2/base_224
+  - _self_
+
+mpp: 1.0
+
+overlappers:
+  exclude:
+    _target_: preprocessing.tiling_v2.overlappers.BinaryOverlapper
+    mask_name: exclude
+    roi_corners: ${roi.full}
+    masks_uri: ${data.annotation_masks_uri}/exclude
+
+  another_pathology:
+    _target_: preprocessing.tiling_v2.overlappers.BinaryOverlapper
+    mask_name: another_pathology
+    roi_corners: ${roi.full}
+    masks_uri: ${data.annotation_masks_uri}/another_pathology
