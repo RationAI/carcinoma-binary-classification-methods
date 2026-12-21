@@ -6,6 +6,7 @@ from ml.callbacks.carcinoma_prediction_table_callback import (
 from ml.callbacks.carcinoma_prediction_table_callback_mil import (
     CarcinomaPredictionTableCallbackMIL,
 )
+from ml.callbacks.center_heatmap_callback import CenterHeatmapCallback
 from ml.callbacks.curves_callback_mil import CurvesCallbackMIL
 from ml.callbacks.curves_callback_sl import CurvesCallbackSL
 from ml.callbacks.curves_callback_tl import CurvesCallbackTile
@@ -41,6 +42,7 @@ __all__ = [
     "CAMExplainer",
     "CarcinomaPredictionTableCallback",
     "CarcinomaPredictionTableCallbackMIL",
+    "CenterHeatmapCallback",
     "CurvesCallbackMIL",
     "CurvesCallbackSL",
     "CurvesCallbackTile",

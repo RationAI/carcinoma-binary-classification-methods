@@ -1,0 +1,2 @@
+center_heatmap_callback:
+  _target_: ml.callbacks.CenterHeatmapCallback

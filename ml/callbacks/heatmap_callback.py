@@ -21,7 +21,24 @@ class HeatmapCallback(MultiloaderLifecycle):
     """Heatmap callback to save the heatmaps for positive class.
 
     Used in the test or predict stage to save the heatmaps for each slide.
+    Overlapping tile predictions are averaged.
     """
+
+    artifact_path = "heatmaps"
+
+    def _create_mask_builder(
+        self, slide: TilingSlideMetadata, save_dir: Path
+    ) -> ScalarMaskBuilder:
+        return ScalarMaskBuilder(
+            save_dir=save_dir,
+            filename=Path(slide["path"]).stem,
+            extent_x=slide["extent_x"],
+            extent_y=slide["extent_y"],
+            mpp_x=slide["mpp_x"],
+            mpp_y=slide["mpp_y"],
+            extent_tile=slide["tile_extent_x"],
+            stride=slide["stride_x"],
+        )
 
     def _on_dataloader_start(
         self,
@@ -42,16 +59,7 @@ class HeatmapCallback(MultiloaderLifecycle):
         tmp_dir.mkdir(exist_ok=True)
 
         # Initialize the mask builder
-        self.mask_builder: ScalarMaskBuilder = ScalarMaskBuilder(
-            save_dir=tmp_dir,
-            filename=Path(slide["path"]).stem,
-            extent_x=slide["extent_x"],
-            extent_y=slide["extent_y"],
-            mpp_x=slide["mpp_x"],
-            mpp_y=slide["mpp_y"],
-            extent_tile=slide["tile_extent_x"],
-            stride=slide["stride_x"],
-        )
+        self.mask_builder = self._create_mask_builder(slide, tmp_dir)
 
     def on_test_dataloader_start(
         self, trainer: pl.Trainer, pl_module: pl.LightningModule, dataloader_idx: int
@@ -105,7 +113,7 @@ class HeatmapCallback(MultiloaderLifecycle):
     def _on_dataloader_end(self) -> None:
         # Log the heatmap to MLFlow
         save_path = self.mask_builder.save()
-        mlflow.log_artifact(str(save_path), artifact_path="heatmaps")
+        mlflow.log_artifact(str(save_path), artifact_path=self.artifact_path)
 
         # Delete the file
         save_path.unlink()
