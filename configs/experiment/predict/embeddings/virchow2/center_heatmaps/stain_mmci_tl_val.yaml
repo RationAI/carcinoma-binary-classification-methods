@@ -1,0 +1,6 @@
+# @package _global_
+
+defaults:
+  - /experiment/predict/embeddings/virchow2/center_heatmaps/stain_base
+  - /data/prostate/mmci/tl_val@predict_data
+  - _self_
