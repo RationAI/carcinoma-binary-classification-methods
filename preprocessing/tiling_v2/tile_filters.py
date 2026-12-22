@@ -30,7 +30,14 @@ class OverlapThresholdFilter(TileFilter):
     or a threshold is skipped.
     """
 
-    masks = ("tissue_roi", "residual", "blur", "folding", "exclude")
+    masks = (
+        "tissue_roi",
+        "residual",
+        "blur",
+        "folding",
+        "exclude",
+        "another_pathology",
+    )
 
     def __init__(self, thresholds: dict[str, float]) -> None:
         self.thresholds = thresholds
