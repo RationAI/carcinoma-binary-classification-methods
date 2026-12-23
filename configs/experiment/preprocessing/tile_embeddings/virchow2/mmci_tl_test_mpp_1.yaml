@@ -1,0 +1,6 @@
+# @package _global_
+
+defaults:
+  - /experiment/preprocessing/tile_embeddings/virchow2/base
+  - /data/prostate/mmci/mpp_1/tl_test@data
+  - _self_
