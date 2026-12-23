@@ -1,6 +1,0 @@
-# @package _global_
-
-defaults:
-  - /experiment/preprocessing/tile_embeddings/pgp/base
-  - /data/prostate/mmci/mpp_1/tl_train@data
-  - _self_
