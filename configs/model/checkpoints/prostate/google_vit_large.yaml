@@ -1,0 +1,13 @@
+defaults:
+  - base
+  - _self_
+
+# thresholds not chosen yet
+tile_threshold: null
+slide_max_threshold: null
+slide_mpm_threshold: null
+slide_top_k_threshold: null
+
+checkpoint: "mlflow-artifacts:/65/5b9678576a5a4c5f978ae63cd12617e8/artifacts/checkpoints/epoch=1-step=97226/checkpoint.ckpt"
+
+model_name: "Google ViT-L"
