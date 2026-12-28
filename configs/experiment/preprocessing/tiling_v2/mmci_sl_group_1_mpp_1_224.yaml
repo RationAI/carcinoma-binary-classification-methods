@@ -1,0 +1,10 @@
+# @package _global_
+
+# SL slides have no annotations: only tissue and QC overlaps (slide labels come from metadata_table)
+defaults:
+  - /data/prostate/mmci/mpp_1/sl_group_1@data
+  - /overlappers/carcinoma_less_overlappers@overlappers
+  - /experiment/preprocessing/tiling_v2/base_224
+  - _self_
+
+mpp: 1.0

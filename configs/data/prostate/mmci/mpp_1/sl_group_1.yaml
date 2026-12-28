@@ -1,0 +1,22 @@
+# Same slides and masks as mmci/sl_group_1, tiled at 1.0 mpp (closest slide level, ~0.94-0.97 mpp)
+defaults:
+  - /data/prostate/mmci/sl_group_1@_here_
+  - _self_
+
+tiles_uri_512: null
+tiles_uri_224: "..."
+tiles_filtered_uri_512: null
+tiles_filtered_uri_224: "..."
+
+virchow2_embeddings_uri: null
+virchow2_embeddings_filtered_uri: null
+virchow2_embeddings_filtered_path: "/mnt/projects/prostate_cancer/cancer/tile_embeddings/virchow2/MMCI SL Group 1 1.0 MPP"
+tiles_filtered_w_virchow2_uri_224: "..."
+tiles_filtered_w_virchow2_path_224: "/mnt/projects/prostate_cancer/cancer/stored_artifacts/tiles_with_embeddings/virchow2/MMCI SL Group 1 1.0 MPP/MMCI SL Group 1 1.0 MPP_sharded"
+
+# no Prov-GigaPath at 1.0 mpp (trained at 0.5 mpp); null blocks the 0.5 mpp URIs inherited from mmci/sl_group_1
+pgp_embeddings_uri: null
+pgp_embeddings_filtered_uri: null
+tiles_filtered_w_pgp_uri_224: null
+
+data_name: "MMCI SL Group 1 1.0 MPP"

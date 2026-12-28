@@ -1,0 +1,8 @@
+# @package _global_
+
+# kernel sizes are in tiles, so at 1.0 mpp one kernel step covers 2x the distance of 0.5 mpp
+defaults:
+  - /experiment/predict/embeddings/virchow2/base_prostate_mpp_1
+  - /experiment/predict/embeddings/virchow2/estimations/all_estimation_base
+  - /data/prostate/mmci/mpp_1/sl_group_1@predict_data
+  - _self_
