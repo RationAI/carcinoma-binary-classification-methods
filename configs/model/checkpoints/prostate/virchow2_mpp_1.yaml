@@ -1,0 +1,15 @@
+defaults:
+  - base_foundation
+  - _self_
+
+# Virchow2 linear classifier trained on 1.0 mpp tiles
+
+# thresholds not chosen yet
+tile_threshold: null
+slide_max_threshold: null
+slide_mpm_threshold: null
+slide_top_k_threshold: null
+
+checkpoint: "mlflow-artifacts:/65/96ce6138d3394166b17d1318934242ee/artifacts/checkpoints/epoch=2-step=9585/checkpoint.ckpt"
+
+model_name: "Virchow2 (1.0 mpp)"
