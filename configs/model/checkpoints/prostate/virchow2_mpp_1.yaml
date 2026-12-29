@@ -4,8 +4,9 @@ defaults:
 
 # Virchow2 linear classifier trained on 1.0 mpp tiles
 
-# thresholds not chosen yet
-tile_threshold: null
+tile_threshold: 0.60
+
+# slide thresholds not chosen yet
 slide_max_threshold: null
 slide_mpm_threshold: null
 slide_top_k_threshold: null
