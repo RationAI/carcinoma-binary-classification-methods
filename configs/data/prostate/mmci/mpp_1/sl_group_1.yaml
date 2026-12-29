@@ -4,9 +4,9 @@ defaults:
   - _self_
 
 tiles_uri_512: null
-tiles_uri_224: "..."
+tiles_uri_224: "mlflow-artifacts:/65/f1ee98927f204c10ba7695df5eda21fe/artifacts/MMCI SL Group 1 1.0 MPP"
 tiles_filtered_uri_512: null
-tiles_filtered_uri_224: "..."
+tiles_filtered_uri_224: "mlflow-artifacts:/65/949c3123770449b68947c3accaac1157/artifacts/MMCI SL Group 1 1.0 MPP_224"
 
 virchow2_embeddings_uri: null
 virchow2_embeddings_filtered_uri: null
