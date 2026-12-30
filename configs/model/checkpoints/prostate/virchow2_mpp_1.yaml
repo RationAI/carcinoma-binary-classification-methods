@@ -6,10 +6,9 @@ defaults:
 
 tile_threshold: 0.60
 
-# slide thresholds not chosen yet
-slide_max_threshold: null
-slide_mpm_threshold: null
-slide_top_k_threshold: null
+slide_max_threshold: 0.9869955182
+slide_mpm_threshold: 0.7708249688
+slide_top_k_threshold: 0.8588786125
 
 checkpoint: "mlflow-artifacts:/65/96ce6138d3394166b17d1318934242ee/artifacts/checkpoints/epoch=2-step=9585/checkpoint.ckpt"
 
