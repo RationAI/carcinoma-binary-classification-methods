@@ -1,0 +1,14 @@
+# @package _global_
+
+# repaths the Radboud test metadata CSV to the x2 downsampled copies (~0.97 mpp at level 0, resize_wsi/radboud_test);
+# the existing tilings are at ~0.49 mpp and do not match the copies, so they are not repathed (re-tile instead)
+defaults:
+  - /data/prostate/radboud/test@data
+  - _self_
+
+data:
+  tiles_filtered_uri_512: null
+  tiles_filtered_uri_224: null
+
+# public projects are mounted at /mnt/projects in the (public) jobs
+normalized_data_dir: "/mnt/projects/prostate_cancer/cancer/manually_rescaled_slides/PANDA - Radboud test/x2"
