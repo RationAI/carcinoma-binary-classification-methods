@@ -28,7 +28,9 @@ def process_slide(
     with OpenSlide(slide_path) as slide:
         mpp_x, mpp_y = slide_resolution(slide, level=0)
 
-    slide = cast("pyvips.Image", pyvips.Image.new_from_file(slide_path, level=0))
+    # no `level` argument: plain TIFFs (e.g. PANDA) go through tiffload, which does not
+    # accept it; both tiffload and openslideload default to the full-resolution level
+    slide = cast("pyvips.Image", pyvips.Image.new_from_file(slide_path))
     # openslide loader returns RGBA with a constant alpha; dropping it saves ~25 %
     # of the (lossless) compression work and disk
     if slide.bands == 4:
