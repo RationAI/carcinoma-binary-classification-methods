@@ -86,10 +86,6 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
         max_concurrent=config.max_concurrent,
     )
 
-    logger.log_artifacts(
-        config.output_path, artifact_path=f"resized_x{config.downsample_factor}"
-    )
-
 
 if __name__ == "__main__":
     main()

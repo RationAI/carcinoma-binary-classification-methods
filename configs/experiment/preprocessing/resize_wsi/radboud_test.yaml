@@ -1,0 +1,8 @@
+# @package _global_
+
+# level 0 is ~0.49 mpp and the next level ~1.94 mpp, so a x2 copy gives the ~0.97 mpp level used by the 1.0 mpp models
+defaults:
+  - /data/prostate/radboud/test@data
+  - _self_
+
+downsample_factor: 2
