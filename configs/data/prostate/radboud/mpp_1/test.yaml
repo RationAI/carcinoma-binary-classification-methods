@@ -1,0 +1,23 @@
+# Same slides and masks as radboud/test, but x2 downsampled copies (~0.97 mpp at level 0; resize_wsi/radboud_test),
+# since the original slides have no level near 1.0 mpp. The masks are matched by slide name and overlapped by mpp,
+# so the original masks are reused.
+defaults:
+  - /data/prostate/radboud/test@_here_
+  - _self_
+
+# metadata repathed to the downsampled slides (repath_normalization/radboud_test_rescaled_x2)
+metadata_table: "mlflow-artifacts:/38/c367692ce50145fcb147da597fab9503/artifacts/PANDA - Radboud_test_normalized.csv"
+
+tiles_uri_512: null
+tiles_uri_224: "..."
+tiles_filtered_uri_512: null
+tiles_filtered_uri_224: "..."
+
+virchow2_embeddings_filtered_path: "/mnt/projects/prostate_cancer/cancer/tile_embeddings/virchow2/PANDA - Radboud test 1.0 MPP"
+tiles_filtered_w_virchow2_uri_224: "..."
+tiles_filtered_w_virchow2_path_224: "/mnt/projects/prostate_cancer/cancer/stored_artifacts/tiles_with_embeddings/virchow2/PANDA - Radboud test 1.0 MPP/PANDA - Radboud test 1.0 MPP_sharded"
+
+# no Prov-GigaPath at 1.0 mpp (trained at 0.5 mpp); null blocks the 0.5 mpp URI inherited from radboud/test
+tiles_filtered_w_pgp_uri_224: null
+
+data_name: "PANDA - Radboud test 1.0 MPP"
