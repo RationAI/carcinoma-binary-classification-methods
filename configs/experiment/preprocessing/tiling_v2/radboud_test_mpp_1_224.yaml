@@ -1,0 +1,10 @@
+# @package _global_
+
+# x2 downsampled Radboud test slides (~0.97 mpp at level 0), so mpp 1.0 picks level 0
+defaults:
+  - /data/prostate/radboud/mpp_1/test@data
+  - /overlappers/classic_overlappers@overlappers
+  - /experiment/preprocessing/tiling_v2/base_224
+  - _self_
+
+mpp: 1.0

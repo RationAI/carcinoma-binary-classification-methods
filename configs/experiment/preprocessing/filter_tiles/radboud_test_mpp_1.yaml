@@ -1,0 +1,5 @@
+# @package _global_
+
+defaults:
+  - /data/prostate/radboud/mpp_1/test@data
+  - _self_
