@@ -9,9 +9,9 @@ defaults:
 metadata_table: "mlflow-artifacts:/38/c367692ce50145fcb147da597fab9503/artifacts/PANDA - Radboud_test_normalized.csv"
 
 tiles_uri_512: null
-tiles_uri_224: "..."
+tiles_uri_224: "mlflow-artifacts:/38/9120b8d985964c068e2b67571c21e318/artifacts/PANDA - Radboud test 1.0 MPP"
 tiles_filtered_uri_512: null
-tiles_filtered_uri_224: "..."
+tiles_filtered_uri_224: "mlflow-artifacts:/38/1b7ec22d90dc4a09a839d3c5a3ca69d7/artifacts/PANDA - Radboud test 1.0 MPP_224"
 
 virchow2_embeddings_filtered_path: "/mnt/projects/prostate_cancer/cancer/tile_embeddings/virchow2/PANDA - Radboud test 1.0 MPP"
 tiles_filtered_w_virchow2_uri_224: "..."
