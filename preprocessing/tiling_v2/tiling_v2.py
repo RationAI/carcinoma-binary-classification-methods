@@ -16,6 +16,8 @@ from ratiopath.ray import read_slides
 from ratiopath.tiling import grid_tiles
 from ratiopath.tiling.utils import row_hash
 
+from ml.public_projects import resolve_slide_path
+
 
 if TYPE_CHECKING:
     from preprocessing.tiling_v2.overlappers import Overlapper
@@ -74,6 +76,12 @@ def select(row: dict[str, Any], to_keep: set[str]) -> dict[str, Any]:
     return tile
 
 
+def restore_path(row: dict[str, Any], original_paths: dict[str, str]) -> dict[str, Any]:
+    """Replace the (possibly remapped) opened slide path with the metadata path."""
+    row["path"] = original_paths[row["path"]]
+    return row
+
+
 def carcinoma(row: dict[str, Any], df: pd.DataFrame) -> dict[str, Any]:
     """Add slide level carcinoma label to slides table."""
     slide_path = row["path"]
@@ -93,12 +101,16 @@ def tiling(
         hydra.utils.instantiate(config.overlappers).values()
     )
 
+    # slides are opened at the resolved path (USE_PUBLIC_PROJECTS), but the metadata
+    # path is stored, so the tiling (and the slide ids and label lookup) stay portable
+    original_paths = {str(resolve_slide_path(p)): p for p in df["slide_path"]}
     slides = read_slides(
-        list(df["slide_path"]),
+        list(original_paths),
         tile_extent=config.tile_extent,
         stride=config.stride,
         mpp=config.mpp,
     )
+    slides = slides.map(restore_path, fn_kwargs={"original_paths": original_paths})
     slides = slides.map(row_hash)
     slides = slides.map(carcinoma, fn_kwargs={"df": df})
 
